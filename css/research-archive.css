@@ -1,0 +1,306 @@
+
+/* =========================================
+   RESEARCH ARCHIVE
+   ========================================= */
+
+.archive-intro {
+  max-width: 760px;
+  margin: 48px 0 52px;
+}
+
+.archive-kicker {
+  margin: 0 0 14px;
+  color: #8a7658;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.archive-intro h3 {
+  max-width: 680px;
+  margin: 0 0 18px;
+  color: #172b45;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.archive-intro > p:not(.archive-kicker) {
+  max-width: 650px;
+  color: #68717c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.archive-intro .archive-note {
+  margin-top: 24px;
+  color: #8a7658;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* Three paper piles */
+
+.archive-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  align-items: center;
+  padding: 28px 12px 48px;
+}
+
+.archive-pile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.78;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  isolation: isolate;
+  transition: transform 0.35s ease;
+}
+
+.archive-pile:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.archive-pile:nth-child(2) {
+  transform: translateY(-16px) rotate(1.5deg);
+}
+
+.archive-pile:nth-child(3) {
+  transform: rotate(3deg);
+}
+
+.archive-pile:hover {
+  transform: translateY(-12px) rotate(0deg);
+}
+
+.pile-pages {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 1px solid #d8d5ce;
+  background: #f7f5ef;
+  box-shadow: 0 8px 18px rgba(25, 38, 52, 0.08);
+}
+
+.pile-pages-back {
+  transform: translate(9px, 10px) rotate(2deg);
+  z-index: -2;
+}
+
+.pile-pages-middle {
+  transform: translate(5px, 5px) rotate(-1deg);
+  z-index: -1;
+}
+
+.pile-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px 26px;
+  overflow: hidden;
+  border: 1px solid #dedbd3;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.75), transparent 55%),
+    #f3f0e8;
+  box-shadow: 0 14px 30px rgba(25, 38, 52, 0.12);
+  color: #172b45;
+}
+
+.pile-number {
+  margin-bottom: 26px;
+  color: #9a8666;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.pile-label {
+  margin-bottom: 12px;
+  color: #8a7658;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.pile-title {
+  color: #172b45;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2.3vw, 29px);
+  line-height: 1.2;
+}
+
+.pile-range {
+  margin-top: auto;
+  color: #7d8389;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.pile-open {
+  margin-top: 18px;
+  padding-top: 12px;
+  width: 100%;
+  border-top: 1px solid #d7d1c5;
+  color: #8a7658;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+/* Viewer */
+
+.archive-viewer {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid #dedbd3;
+  background: #f7f6f2;
+  box-shadow: 0 12px 32px rgba(25, 38, 52, 0.07);
+}
+
+.archive-viewer[hidden] {
+  display: none;
+}
+
+.viewer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.viewer-head h3 {
+  margin: 0;
+  color: #172b45;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.viewer-close {
+  padding: 10px 14px;
+  border: 1px solid #d5d0c5;
+  background: transparent;
+  color: #68717c;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.pdf-frame-wrap {
+  width: 100%;
+  height: min(72vh, 760px);
+  min-height: 420px;
+  background: #e8e6e0;
+}
+
+.pdf-frame-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #e8e6e0;
+}
+
+.viewer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.viewer-controls button {
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: #172b45;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.viewer-controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+#viewer-page {
+  color: #8a7658;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.archive-footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #dedbd3;
+  color: #9a9a94;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+  .archive-deck {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .archive-pile {
+    aspect-ratio: 1.15;
+  }
+
+  .archive-pile:nth-child(1),
+  .archive-pile:nth-child(2),
+  .archive-pile:nth-child(3) {
+    transform: none;
+  }
+
+  .archive-pile:hover {
+    transform: translateY(-6px);
+  }
+
+  .pile-cover {
+    padding: 22px;
+  }
+
+  .pile-number {
+    margin-bottom: 16px;
+    font-size: 34px;
+  }
+
+  .archive-viewer {
+    padding: 16px;
+  }
+
+  .pdf-frame-wrap {
+    height: 60vh;
+    min-height: 350px;
+  }
+
+  .viewer-head h3 {
+    font-size: 20px;
+  }
+
+  .viewer-controls {
+    gap: 8px;
+  }
+
+  .viewer-controls button {
+    font-size: 9px;
+  }
+}
